@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f5b">
+    <title>Близко — покупай и продавай рядом</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="Близко — главная">
+                <span class="brand-icon">б</span>
+                <span>близко</span>
+            </a>
+
+            <label class="search-box">
+                <span class="search-icon">⌕</span>
+                <input id="searchInput" type="search" placeholder="Найти телефон, диван, кроссовки...">
+                <kbd>⌘ K</kbd>
+            </label>
+
+            <div class="header-actions">
+                <button class="header-link" id="favoritesHeader">♡ <span>Избранное</span></button>
+                <button class="button button-primary" id="openCreateTop">＋ Разместить объявление</button>
+                <button class="profile-button" id="profileButton" aria-label="Профиль">А</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЙ ГОРОД. ТВОИ НАХОДКИ.</div>
+                <h1>Хорошие вещи<br>становятся <span>ближе.</span></h1>
+                <p>Покупайте у соседей или находите новые товары от магазинов. Всё в одном месте.</p>
+                <div class="hero-actions">
+                    <button class="button button-primary" id="heroBrowse">Смотреть объявления <span>→</span></button>
+                    <button class="text-button" id="heroCreate">Хочу продать</button>
+                </div>
+                <div class="hero-proof">
+                    <span class="proof-avatars"><i>М</i><i>А</i><i>И</i></span>
+                    <span><strong>Удобно и рядом</strong><small>Покупки начинаются с соседства</small></span>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="visual-card visual-card-main">
+                    <div class="visual-photo">⌂</div>
+                    <div class="visual-card-lines"><b></b><i></i><i></i></div>
+                    <span class="visual-price">12 500 ₽</span>
+                </div>
+                <div class="floating-note note-top"><span>✦</span> Нашлось рядом</div>
+                <div class="floating-note note-bottom"><span>✓</span> Простая публикация</div>
+            </div>
+        </section>
+
+        <section class="market-switch" aria-label="Выбор площадки">
+            <button class="market-tab active" data-mode="used">
+                <span class="tab-symbol">↗</span>
+                <span><strong>Рынок б/у</strong><small>Вещи от людей рядом</small></span>
+                <span class="tab-arrow">→</span>
+            </button>
+            <button class="market-tab" data-mode="market">
+                <span class="tab-symbol store-symbol">▦</span>
+                <span><strong>Маркетплейс</strong><small>Новые товары и магазины</small></span>
+                <span class="tab-arrow">→</span>
+            </button>
+        </section>
+
+        <section class="feed-section" id="catalog">
+            <div class="section-topline">
+                <div>
+                    <div class="section-kicker">ПОДБОРКА ДЛЯ ВАС</div>
+                    <h2 id="feedTitle">Находки рядом с вами</h2>
+                    <p id="feedDescription">Интересные объявления от людей поблизости</p>
+                </div>
+                <div class="feed-controls">
+                    <label class="sort-control">
+                        <span>Сортировка</span>
+                        <select id="sortSelect">
+                            <option value="recommended">Рекомендуемые</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                            <option value="newest">Сначала новые</option>
+                        </select>
+                    </label>
+                    <button class="button button-outline" id="openFilters">☷ <span>Фильтры</span></button>
+                </div>
+            </div>
+
+            <div class="category-row" id="categoryRow"></div>
+            <div class="catalog-status">
+                <span id="resultsCount"></span>
+                <span class="location-label">⌖ <span id="locationText">Рядом с вами</span></span>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon">⌕</div>
+                <h3>Пока ничего не найдено</h3>
+                <p>Попробуйте изменить поисковый запрос или выбрать другую категорию.</p>
+                <button class="button button-outline" id="clearSearch">Сбросить поиск</button>
+            </div>
+        </section>
+
+        <section class="ai-banner">
+            <div class="ai-icon">✦</div>
+            <div class="ai-copy">
+                <span class="section-kicker">УМНЫЙ ПОМОЩНИК</span>
+                <h2>Продать проще, чем кажется</h2>
+                <p>В будущем ИИ поможет составить описание и подсказать цену по фотографии товара.</p>
+            </div>
+            <button class="button button-dark" id="aiCreate">Попробовать публикацию <span>→</span></button>
+        </section>
+
+        <footer class="footer">
+            <a class="brand footer-brand" href="#"><span class="brand-icon">б</span><span>близко</span></a>
+            <span>Покупай осознанно. Продавай удобно.</span>
+            <span>© 2026 Близко</span>
+        </footer>
+    </main>
+
+    <nav class="mobile-nav">
+        <button class="mobile-nav-item active" data-nav="home"><span>⌂</span><small>Главная</small></button>
+        <button class="mobile-nav-item" data-nav="favorites"><span>♡</span><small>Избранное</small></button>
+        <button class="mobile-nav-item mobile-sell" id="openCreateMobile"><span>＋</span><small>Продать</small></button>
+        <button class="mobile-nav-item" data-nav="messages"><span>☏</span><small>Сообщения</small></button>
+        <button class="mobile-nav-item" data-nav="profile"><span>♙</span><small>Профиль</small></button>
+    </nav>
+
+    <!-- Форма создания объявления -->
+    <div class="modal-backdrop hidden" id="createModal">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+            <button class="modal-close" data-close aria-label="Закрыть">×</button>
+            <div class="modal-kicker">НОВОЕ ОБЪЯВЛЕНИЕ</div>
+            <h2 id="createTitle">Что будем продавать?</h2>
+            <p class="modal-intro">Расскажите о товаре — карточка появится в демонстрационной ленте.</p>
+
+            <form id="createForm">
+                <label class="field-label">Название товара
+                    <input name="title" required maxlength="80" placeholder="Например, iPhone 13 128 ГБ">
+                </label>
+
+                <div class="form-columns">
+                    <label class="field-label">Цена, ₽
+                        <input name="price" type="number" min="1" required placeholder="15000">
+                    </label>
+                    <label class="field-label">Раздел
+                        <select name="mode">
+                            <option value="used">Рынок б/у</option>
+                            <option value="market">Маркетплейс</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="field-label">Категория
+                    <select name="category" id="newCategory"></select>
+                </label>
+
+                <label class="field-label">Описание
+                    <textarea name="description" rows="3" maxlength="500" placeholder="Состояние, характеристики и важные детали"></textarea>
+                </label>
+
+                <label class="field-label">Ссылка на фотографию <span class="optional">необязательно</span>
+                    <input name="image" type="url" placeholder="https://...">
+                </label>
+
+                <label class="field-label">Город
+                    <input name="city" placeholder="Например, Самара">
+                </label>
+
+                <button class="button button-primary button-wide" type="submit">Опубликовать объявление</button>
+                <p class="form-note">Сейчас это демонстрация: объявление не отправляется на сервер.</p>
+            </form>
+        </section>
+    </div>
+
+    <!-- Подробная карточка товара -->
+    <div class="modal-backdrop hidden" id="detailModal">
+        <section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+            <button class="modal-close" data-close aria-label="Закрыть">×</button>
+            <img id="detailImage" class="detail-image" alt="">
+            <div class="detail-content">
+                <div class="modal-kicker" id="detailType"></div>
+                <h2 id="detailTitle"></h2>
+                <div class="detail-price" id="detailPrice"></div>
+                <p id="detailDescription"></p>
+                <div class="seller-panel"><div class="seller-avatar">П</div><div><strong id="detailSeller"></strong><small>Продавец на площадке «Близко»</small></div><span class="seller-check">✓</span></div>
+                <button class="button button-primary button-wide" id="contactSeller">Написать продавцу</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Демонстрационные фильтры -->
+    <div class="modal-backdrop hidden" id="filterModal">
+        <section class="modal filter-modal" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
+            <button class="modal-close" data-close aria-label="Закрыть">×</button>
+            <div class="modal-kicker">НАСТРОЙКА ПОИСКА</div>
+            <h2 id="filterTitle">Фильтры</h2>
+            <div class="form-columns">
+                <label class="field-label">Цена от, ₽<input id="minPrice" type="number" min="0" placeholder="0"></label>
+                <label class="field-label">Цена до, ₽<input id="maxPrice" type="number" min="0" placeholder="Без ограничений"></label>
+            </div>
+            <label class="check-row"><input id="localOnly" type="checkbox"> Только предложения рядом</label>
+            <div class="filter-actions"><button class="button button-outline" id="resetFilters">Сбросить</button><button class="button button-primary" id="applyFilters">Показать товары</button></div>
+        </section>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>
